@@ -1,0 +1,31 @@
+library(httr)
+library(jsonlite)
+library(dplyr)
+library(purrr)
+
+# 1. Hent alle networks
+all_networks <- fromJSON(content(GET("http://api.citybik.es/v2/networks"), "text"), flatten = TRUE)$networks
+
+# 2. Loop gennem networks og hent deres station-data
+get_stations <- function(id) {
+  url <- paste0("http://api.citybik.es/v2/networks/", id)
+  res <- GET(url)
+  dat <- fromJSON(content(res, "text"), flatten = TRUE)
+  
+  if (!is.null(dat$network$stations)) {
+    tibble(
+      network = id,
+      name = sapply(dat$network$stations, `[[`, "name"),
+      free_bikes = sapply(dat$network$stations, `[[`, "free_bikes"),
+      empty_slots = sapply(dat$network$stations, `[[`, "empty_slots")
+    )
+  } else {
+    NULL
+  }
+}
+
+# Hent kun de første 5 networks (ellers tager det LANG tid)
+stations <- map_df(all_networks$id[1:5], get_stations)
+
+stations
+

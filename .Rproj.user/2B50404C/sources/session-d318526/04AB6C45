@@ -1,0 +1,27 @@
+{
+    "id": "04AB6C45",
+    "path": "~/R/get.bikes.R/get_bikes.R",
+    "project_path": "get_bikes.R",
+    "type": "r_source",
+    "hash": "1794603438",
+    "contents": "",
+    "dirty": false,
+    "created": 1764076785603.0,
+    "source_on_save": false,
+    "relative_order": 4,
+    "properties": {
+        "tempName": "Untitled2",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "10,25",
+        "scrollLine": "0"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1764077737,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1764077737584,
+    "read_only": false,
+    "read_only_alternatives": []
+}
